@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - SoleStyle</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #e74c3c;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .cart-icon {
+            position: relative;
+            font-size: 1.2rem;
+            color: #333;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .cart-icon:hover {
+            color: #e74c3c;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 100px;
+            padding: 2rem 0;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            background: white;
+            padding: 1rem 0;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .breadcrumb-nav {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .breadcrumb-nav a {
+            color: #e74c3c;
+            text-decoration: none;
+        }
+
+        .breadcrumb-nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* Product Detail Section */
+        .product-detail {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 3rem;
+        }
+
+        .product-detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        /* Product Images */
+        .product-images {
+            position: sticky;
+            top: 120px;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 500px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            border: 2px solid #e9ecef;
+        }
+
+        .main-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .thumbnail-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+        }
+
+        .thumbnail {
+            height: 80px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            cursor: pointer;
+            overflow: hidden;
+            border: 2px solid transparent;
+            transition: border-color 0.3s;
+        }
+
+        .thumbnail:hover,
+        .thumbnail.active {
+            border-color: #e74c3c;
+        }
+
+        .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Product Info */
+        .product-info h1 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .product-brand {
+            color: #e74c3c;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stars {
+            color: #f39c12;
+        }
+
+        .rating-text {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .product-price {
+            font-size: 2.5rem;
+            color: #e74c3c;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .original-price {
+            font-size: 1.5rem;
+            color: #999;
+            text-decoration: line-through;
+            margin-left: 1rem;
+        }
+
+        .discount-badge {
+            background: #27ae60;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 1rem;
+        }
+
+        .product-description {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        /* Product Options */
+        .product-options {
+            margin-bottom: 2rem;
+        }
+
+        .option-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .option-label {
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: #2c3e50;
+        }
+
+        .size-options {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .size-option {
+            padding: 0.8rem 1.2rem;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .size-option:hover,
+        .size-option.selected {
+            border-color: #e74c3c;
+            background: #e74c3c;
+            color: white;
+        }
+
+        .size-option.unavailable {
+            background: #f8f9fa;
+            color: #ccc;
+            cursor: not-allowed;
+            position: relative;
+        }
+
+        .size-option.unavailable::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #ccc;
+            transform: translateY(-50%);
+        }
+
+        .color-options {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .color-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 3px solid #ddd;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .color-option:hover,
+        .color-option.selected {
+            border-color: #2c3e50;
+            transform: scale(1.1);
+        }
+
+        .color-option.selected::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        /* Quantity */
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .quantity-btn {
+            background: #f8f9fa;
+            border: none;
+            padding: 0.8rem 1rem;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: background-color 0.3s;
+        }
+
+        .quantity-btn:hover {
+            background: #e9ecef;
+        }
+
+        .quantity-input {
+            border: none;
+            padding: 0.8rem;
+            width: 60px;
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn-primary {
+            flex: 1;
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            padding: 1.2rem 2rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(231, 76, 60, 0.3);
+        }
+
+        .btn-secondary {
+            flex: 1;
+            background: white;
+            color: #2c3e50;
+            padding: 1.2rem 2rem;
+            border: 2px solid #2c3e50;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-secondary:hover {
+            background: #2c3e50;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Product Features */
+        .product-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: #2c3e50;
+        }
+
+        .feature i {
+            color: #e74c3c;
+            font-size: 1.2rem;
+        }
+
+        /* Product Tabs */
+        .product-tabs {
+            margin-top: 3rem;
+        }
+
+        .tab-nav {
+            display: flex;
+            border-bottom: 2px solid #e9ecef;
+            margin-bottom: 2rem;
+        }
+
+        .tab-btn {
+            padding: 1rem 2rem;
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #666;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            color: #e74c3c;
+            border-bottom-color: #e74c3c;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .specifications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .spec-label {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .spec-value {
+            color: #666;
+        }
+
+        /* Reviews Section */
+        .reviews-summary {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .overall-rating {
+            text-align: center;
+        }
+
+        .overall-score {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #e74c3c;
+            margin-bottom: 0.5rem;
+        }
+
+        .rating-breakdown {
+            flex: 1;
+        }
+
+        .rating-bar {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .rating-bar-fill {
+            flex: 1;
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .rating-bar-progress {
+            height: 100%;
+            background: #f39c12;
+            transition: width 0.3s;
+        }
+
+        .review-item {
+            padding: 1.5rem;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .reviewer-name {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .review-date {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .product-detail-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .product-images {
+                position: static;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .product-info h1 {
+                font-size: 2rem;
+            }
+
+            .product-price {
+                font-size: 2rem;
+            }
+        }
+
+        /* Back Button */
+        .back-btn {
+            background: #6c757d;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .back-btn:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">SoleStyle</div>
+                <ul class="nav-links">
+                    <li><a href="test.html">Home</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <div class="cart-icon" onclick="toggleCart()">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Back Button -->
+            <button class="back-btn" onclick="goBack()">
+                <i class="fas fa-arrow-left"></i> Back to Products
+            </button>
+
+            <!-- Breadcrumb -->
+            <div class="breadcrumb">
+                <div class="container">
+                    <nav class="breadcrumb-nav">
+                        <a href="test.html">Home</a>
+                        <i class="fas fa-chevron-right"></i>
+                        <a href="#products">Products</a>
+                        <i class="fas fa-chevron-right"></i>
+                        <span id="productCategory">Running Shoes</span>
+                        <i class="fas fa-chevron-right"></i>
+                        <span id="productName">Product Name</span>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Product Detail -->
+            <div class="product-detail">
+                <div class="product-detail-grid">
+                    <!-- Product Images -->
+                    <div class="product-images">
+                        <div class="main-image">
+                            <img id="mainProductImage" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&h=500&fit=crop&crop=center" alt="Product">
+                        </div>
+                        <div class="thumbnail-grid">
+                            <div class="thumbnail active">
+                                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=100&h=100&fit=crop&crop=center" alt="View 1" onclick="changeMainImage(this.src)">
+                            </div>
+                            <div class="thumbnail">
+                                <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=100&h=100&fit=crop&crop=center" alt="View 2" onclick="changeMainImage(this.src)">
+                            </div>
+                            <div class="thumbnail">
+                                <img src="https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?w=100&h=100&fit=crop&crop=center" alt="View 3" onclick="changeMainImage(this.src)">
+                            </div>
+                            <div class="thumbnail">
+                                <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=100&h=100&fit=crop&crop=center" alt="View 4" onclick="changeMainImage(this.src)">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Info -->
+                    <div class="product-info">
+                        <h1 id="productTitle">Nike Air Max 270</h1>
+                        <div class="product-brand" id="productBrand">Nike</div>
+                        
+                        <div class="product-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="rating-text">(4.5/5) • 324 reviews</span>
+                        </div>
+
+                        <div class="product-price">
+                            $<span id="productPrice">189.99</span>
+                            <span class="original-price">$249.99</span>
+                            <span class="discount-badge">24% OFF</span>
+                        </div>
+
+                        <p class="product-description" id="productDescription">
+                            Experience maximum comfort and style with the Nike Air Max 270. Featuring Nike's biggest heel Air unit yet, 
+                            this shoe delivers exceptional cushioning and a bold look that's perfect for everyday wear. The engineered 
+                            mesh upper provides breathability while the rubber outsole offers durable traction.
+                        </p>
+
+                        <!-- Product Features -->
+                        <div class="product-features">
+                            <div class="feature">
+                                <i class="fas fa-truck"></i>
+                                <span>Free Shipping</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-undo"></i>
+                                <span>30-Day Returns</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>2-Year Warranty</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-medal"></i>
+                                <span>Authentic Products</span>
+                            </div>
+                        </div>
+
+                        <!-- Product Options -->
+                        <div class="product-options">
+                            <!-- Size Selection -->
+                            <div class="option-group">
+                                <div class="option-label">Size (US)</div>
+                                <div class="size-options">
+                                    <div class="size-option" onclick="selectSize(this)" data-size="7">7</div>
+                                    <div class="size-option" onclick="selectSize(this)" data-size="7.5">7.5</div>
+                                    <div class="size-option" onclick="selectSize(this)" data-size="8">8</div>
+                                    <div class="size-option" onclick="selectSize(this)" data-size="8.5">8.5</div>
+                                    <div class="size-option" onclick="selectSize(this)" data-size="9">9</div>
+                                    <div class="size-option selected" onclick="selectSize(this)" data-size="9.5">9.5</div>
+                                    <div class="size-option" onclick="selectSize(this)" data-size="10">10</div>
+                                    <div class="size-option" onclick="selectSize(this)" data-size="10.5">10.5</div>
+                                    <div class="size-option" onclick="selectSize(this)" data-size="11">11</div>
+                                    <div class="size-option unavailable" data-size="11.5">11.5</div>
+                                    <div class="size-option" onclick="selectSize(this)" data-size="12">12</div>
+                                </div>
+                            </div>
+
+                            <!-- Color Selection -->
+                            <div class="option-group">
+                                <div class="option-label">Color</div>
+                                <div class="color-options">
+                                    <div class="color-option selected" onclick="selectColor(this)" style="background: #000;" data-color="Black"></div>
+                                    <div class="color-option" onclick="selectColor(this)" style="background: #fff; border-color: #ddd;" data-color="White"></div>
+                                    <div class="color-option" onclick="selectColor(this)" style="background: #dc3545;" data-color="Red"></div>
+                                    <div class="color-option" onclick="selectColor(this)" style="background: #007bff;" data-color="Blue"></div>
+                                    <div class="color-option" onclick="selectColor(this)" style="background: #28a745;" data-color="Green"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quantity -->
+                        <div class="quantity-selector">
+                            <span style="font-weight: 600; color: #2c3e50;">Quantity:</span>
+                            <div class="quantity-controls">
+                                <button class="quantity-btn" onclick="changeQuantity(-1)">-</button>
+                                <input type="number" class="quantity-input" id="quantity" value="1" min="1" max="10">
+                                <button class="quantity-btn" onclick="changeQuantity(1)">+</button>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="action-buttons">
+                            <button class="btn-primary" onclick="addToCart()">
+                                <i class="fas fa-shopping-cart"></i>
+                                Add to Cart
+                            </button>
+                            <button class="btn-secondary" onclick="buyNow()">
+                                <i class="fas fa-bolt"></i>
+                                Buy Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Tabs -->
+                <div class="product-tabs">
+                    <div class="tab-nav">
+                        <button class="tab-btn active" onclick="showTab('description')">Description</button>
+                        <button class="tab-btn" onclick="showTab('specifications')">Specifications</button>
+                        <button class="tab-btn" onclick="showTab('reviews')">Reviews (324)</button>
+                        <button class="tab-btn" onclick="showTab('shipping')">Shipping & Returns</button>
+                    </div>
+
+                    <!-- Description Tab -->
+                    <div id="description" class="tab-content active">
+                        <h3 style="margin-bottom: 1rem; color: #2c3e50;">Product Description</h3>
+                        <p style="line-height: 1.8; color: #666; margin-bottom: 1.5rem;">
+                            The Nike Air Max 270 delivers a lifestyle shoe that's infused with the spirit of running. 
+                            It's designed with a massive Air unit for energized comfort and modern appeal. The upper 
+                            combines multiple materials and textures for a dynamic look that's built to last.
+                        </p>
+                        <h4 style="margin-bottom: 1rem; color: #2c3e50;">Key Features:</h4>
+                        <ul style="line-height: 1.8; color: #666; margin-left: 1.5rem;">
+                            <li>Large Air unit in heel provides exceptional cushioning</li>
+                            <li>Engineered mesh upper offers breathability and comfort</li>
+                            <li>Rubber outsole with flex grooves for natural movement</li>
+                            <li>Padded collar and tongue for added comfort</li>
+                            <li>Classic lacing system for secure fit</li>
+                        </ul>
+                    </div>
+
+                    <!-- Specifications Tab -->
+                    <div id="specifications" class="tab-content">
+                        <h3 style="margin-bottom: 1.5rem; color: #2c3e50;">Specifications</h3>
+                        <div class="specifications-grid">
+                            <div class="spec-item">
+                                <span class="spec-label">Brand:</span>
+                                <span class="spec-value">Nike</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Model:</span>
+                                <span class="spec-value">Air Max 270</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Category:</span>
+                                <span class="spec-value">Lifestyle/Running</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Gender:</span>
+                                <span class="spec-value">Unisex</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Upper Material:</span>
+                                <span class="spec-value">Engineered Mesh</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Sole Material:</span>
+                                <span class="spec-value">Rubber</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Closure Type:</span>
+                                <span class="spec-value">Lace-up</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Weight:</span>
+                                <span class="spec-value">350g (approx.)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reviews Tab -->
+                    <div id="reviews" class="tab-content">
+                        <div class="reviews-summary">
+                            <div class="overall-rating">
+                                <div class="overall-score">4.5</div>
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <div style="color: #666; margin-top: 0.5rem;">324 reviews</div>
+                            </div>
+                            <div class="rating-breakdown">
+                                <div class="rating-bar">
+                                    <span>5★</span>
+                                    <div class="rating-bar-fill">
+                                        <div class="rating-bar-progress" style="width: 68%;"></div>
+                                    </div>
+                                    <span>68%</span>
+                                </div>
+                                <div class="rating-bar">
+                                    <span>4★</span>
+                                    <div class="rating-bar-fill">
+                                        <div class="rating-bar-progress" style="width: 22%;"></div>
+                                    </div>
+                                    <span>22%</span>
+                                </div>
+                                <div class="rating-bar">
+                                    <span>3★</span>
+                                    <div class="rating-bar-fill">
+                                        <div class="rating-bar-progress" style="width: 7%;"></div>
+                                    </div>
+                                    <span>7%</span>
+                                </div>
+                                <div class="rating-bar">
+                                    <span>2★</span>
+                                    <div class="rating-bar-fill">
+                                        <div class="rating-bar-progress" style="width: 2%;"></div>
+                                    </div>
+                                    <span>2%</span>
+                                </div>
+                                <div class="rating-bar">
+                                    <span>1★</span>
+                                    <div class="rating-bar-fill">
+                                        <div class="rating-bar-progress" style="width: 1%;"></div>
+                                    </div>
+                                    <span>1%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sample Reviews -->
+                        <div class="review-item">
+                            <div class="review-header">
+                                <div>
+                                    <div class="reviewer-name">Sarah Johnson</div>
+                                    <div class="stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                                <div class="review-date">March 15, 2024</div>
+                            </div>
+                            <p style="color: #666; line-height: 1.6;">
+                                Absolutely love these shoes! They're incredibly comfortable and the air cushioning 
+                                really makes a difference during long walks. The design is also very stylish and 
+                                goes well with both casual and athletic wear.
+                            </p>
+                        </div>
+
+                        <div class="review-item">
+                            <div class="review-header">
+                                <div>
+                                    <div class="reviewer-name">Mike Chen</div>
+                                    <div class="stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                </div>
+                                <div class="review-date">March 12, 2024</div>
+                            </div>
+                            <p style="color: #666; line-height: 1.6;">
+                                Great shoes overall. Very comfortable and well-built. The only minor issue is that 
+                                they run slightly small, so I'd recommend going up half a size. Quality is excellent 
+                                and they look exactly as pictured.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Shipping Tab -->
+                    <div id="shipping" class="tab-content">
+                        <h3 style="margin-bottom: 1.5rem; color: #2c3e50;">Shipping & Returns</h3>
+                        
+                        <h4 style="margin-bottom: 1rem; color: #2c3e50;">Shipping Information</h4>
+                        <ul style="line-height: 1.8; color: #666; margin-left: 1.5rem; margin-bottom: 2rem;">
+                            <li><strong>Free Standard Shipping:</strong> 5-7 business days</li>
+                            <li><strong>Express Shipping:</strong> 2-3 business days ($9.99)</li>
+                            <li><strong>Next-Day Delivery:</strong> 1 business day ($19.99)</li>
+                            <li>Orders placed before 2 PM EST ship the same day</li>
+                            <li>Shipping to US and Canada only</li>
+                        </ul>
+
+                        <h4 style="margin-bottom: 1rem; color: #2c3e50;">Return Policy</h4>
+                        <ul style="line-height: 1.8; color: #666; margin-left: 1.5rem;">
+                            <li><strong>30-Day Return Window:</strong> Return items within 30 days of delivery</li>
+                            <li><strong>Free Returns:</strong> Return shipping is free for defective items</li>
+                            <li><strong>Original Condition:</strong> Items must be unworn and in original packaging</li>
+                            <li><strong>Refund Processing:</strong> 3-5 business days after we receive your return</li>
+                            <li><strong>Exchange Policy:</strong> Free exchanges for different sizes/colors</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let selectedSize = '9.5';
+        let selectedColor = 'Black';
+        let currentQuantity = 1;
+
+        // Change main product image
+        function changeMainImage(src) {
+            document.getElementById('mainProductImage').src = src.replace('w=100&h=100', 'w=500&h=500');
+            
+            // Update active thumbnail
+            document.querySelectorAll('.thumbnail').forEach(thumb => thumb.classList.remove('active'));
+            event.target.closest('.thumbnail').classList.add('active');
+        }
+
+        // Select size
+        function selectSize(element) {
+            if (element.classList.contains('unavailable')) return;
+            
+            document.querySelectorAll('.size-option').forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedSize = element.dataset.size;
+        }
+
+        // Select color
+        function selectColor(element) {
+            document.querySelectorAll('.color-option').forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedColor = element.dataset.color;
+        }
+
+        // Change quantity
+        function changeQuantity(delta) {
+            const quantityInput = document.getElementById('quantity');
+            const newQuantity = parseInt(quantityInput.value) + delta;
+            
+            if (newQuantity >= 1 && newQuantity <= 10) {
+                quantityInput.value = newQuantity;
+                currentQuantity = newQuantity;
+            }
+        }
+
+        // Show tab content
+        function showTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+
+        // Add to cart
+        function addToCart() {
+            // Get current product data from the page or localStorage
+            let product = JSON.parse(localStorage.getItem('selectedProduct') || 'null');
+            
+            if (!product) {
+                // Create product object from page data
+                product = {
+                    id: 1,
+                    name: document.getElementById('productTitle').textContent,
+                    brand: document.getElementById('productBrand').textContent,
+                    price: parseFloat(document.getElementById('productPrice').textContent),
+                    image: document.getElementById('mainProductImage').src,
+                    description: document.getElementById('productDescription').textContent
+                };
+            }
+
+            const productForCart = {
+                ...product,
+                size: selectedSize,
+                color: selectedColor,
+                quantity: currentQuantity
+            };
+
+            // Get existing cart from localStorage
+            let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            
+            // Check if product already exists in cart
+            const existingProductIndex = cart.findIndex(item => 
+                item.id === productForCart.id && 
+                item.size === productForCart.size && 
+                item.color === productForCart.color
+            );
+
+            if (existingProductIndex !== -1) {
+                // Update quantity if product exists
+                cart[existingProductIndex].quantity += productForCart.quantity;
+            } else {
+                // Add new product to cart
+                cart.push(productForCart);
+            }
+
+            // Save to localStorage
+            localStorage.setItem('cart', JSON.stringify(cart));
+
+            // Update cart count
+            updateCartCount();
+
+            // Show confirmation
+            alert(`${productForCart.name} (Size: ${selectedSize}, Color: ${selectedColor}) has been added to your cart!`);
+        }
+
+        // Buy now
+        function buyNow() {
+            // Get current product data from the page or localStorage
+            let product = JSON.parse(localStorage.getItem('selectedProduct') || 'null');
+            
+            if (!product) {
+                // Create product object from page data
+                product = {
+                    id: 1,
+                    name: document.getElementById('productTitle').textContent,
+                    brand: document.getElementById('productBrand').textContent,
+                    price: parseFloat(document.getElementById('productPrice').textContent),
+                    image: document.getElementById('mainProductImage').src,
+                    description: document.getElementById('productDescription').textContent
+                };
+            }
+
+            const productForCheckout = {
+                ...product,
+                size: selectedSize,
+                color: selectedColor,
+                quantity: currentQuantity
+            };
+
+            // Store product for checkout
+            localStorage.setItem('buyNowProduct', JSON.stringify(productForCheckout));
+            
+            // Redirect to checkout
+            window.location.href = 'checkout.html';
+        }
+
+        // Go back to previous page
+        function goBack() {
+            window.history.back();
+        }
+
+        // Update cart count
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.querySelector('.cart-count').textContent = totalItems;
+        }
+
+        // Toggle cart
+        function toggleCart() {
+            // Redirect to main store page to view cart
+            window.location.href = 'test.html';
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+            
+            // Get product data from URL parameters or localStorage
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+            
+            // Load product from localStorage or use default
+            const selectedProduct = JSON.parse(localStorage.getItem('selectedProduct') || 'null');
+            
+            if (selectedProduct) {
+                loadProductData(selectedProduct);
+            } else if (productId) {
+                // If no stored product but we have an ID, use default data
+                loadProductData(null);
+            }
+        });
+
+        // Load product data
+        function loadProductData(product) {
+            if (product) {
+                // Update page with selected product data
+                document.getElementById('productTitle').textContent = product.name;
+                document.getElementById('productBrand').textContent = product.brand;
+                document.getElementById('productPrice').textContent = product.price;
+                document.getElementById('productDescription').textContent = product.description || 'Experience maximum comfort and style with this premium shoe. Featuring advanced cushioning technology and a bold look that\'s perfect for everyday wear.';
+                document.getElementById('productCategory').textContent = product.category || 'Shoes';
+                document.getElementById('productName').textContent = product.name;
+                
+                // Update main image
+                const mainImage = document.getElementById('mainProductImage');
+                if (product.image) {
+                    mainImage.src = product.image;
+                    
+                    // Update thumbnails to show the same image with different views
+                    const thumbnails = document.querySelectorAll('.thumbnail img');
+                    thumbnails.forEach((thumb, index) => {
+                        thumb.src = product.image;
+                    });
+                }
+                
+                // Update breadcrumb
+                document.getElementById('productCategory').textContent = product.category || 'Running Shoes';
+                document.getElementById('productName').textContent = product.name;
+            }
+        }
+    </script>
+</body>
+</html>

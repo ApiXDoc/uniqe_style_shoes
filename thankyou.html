@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed - SoleStyle</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #e74c3c;
+        }
+
+        .support-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #27ae60;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 100px;
+            padding: 3rem 0;
+            min-height: calc(100vh - 100px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Thank You Container */
+        .thankyou-container {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .thankyou-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #e74c3c, #f39c12, #27ae60);
+        }
+
+        /* Success Animation */
+        .success-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 2rem;
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: successPulse 2s ease-in-out infinite;
+        }
+
+        .success-icon i {
+            font-size: 4rem;
+            color: white;
+            animation: checkmarkAppear 0.8s ease-in-out;
+        }
+
+        @keyframes successPulse {
+            0% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.4); }
+            70% { box-shadow: 0 0 0 30px rgba(46, 204, 113, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0); }
+        }
+
+        @keyframes checkmarkAppear {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Typography */
+        .thankyou-title {
+            font-size: 3rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .thankyou-subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Progress Indicator */
+        .progress-indicator {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            position: relative;
+        }
+
+        .progress-number {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #27ae60;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .progress-step span {
+            font-weight: 600;
+            color: #27ae60;
+            font-size: 0.9rem;
+        }
+
+        .progress-line {
+            width: 80px;
+            height: 3px;
+            background: #27ae60;
+            margin: 0 1rem;
+            margin-top: -25px;
+        }
+
+        /* Order Details */
+        .order-details {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .order-details h3 {
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .order-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .info-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid #e74c3c;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-value {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .order-number {
+            font-size: 1.3rem !important;
+            font-weight: 700 !important;
+            color: #e74c3c !important;
+        }
+
+        /* Product Summary */
+        .product-summary {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .product-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .product-item:last-child {
+            border-bottom: none;
+        }
+
+        .product-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 2px solid #e74c3c;
+        }
+
+        .product-info {
+            flex: 1;
+        }
+
+        .product-name {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 0.3rem;
+        }
+
+        .product-specs {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .product-price {
+            font-weight: 700;
+            color: #e74c3c;
+            font-size: 1.1rem;
+        }
+
+        /* Email Confirmation */
+        .email-confirmation {
+            background: linear-gradient(135deg, #e74c3c, #f39c12);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .email-confirmation i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .email-confirmation p {
+            margin: 0;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .email-address {
+            font-weight: 700;
+            text-decoration: underline;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1.2rem 2rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(231, 76, 60, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #2c3e50;
+            border: 2px solid #2c3e50;
+        }
+
+        .btn-secondary:hover {
+            background: #2c3e50;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #666;
+            border: 2px solid #ddd;
+        }
+
+        .btn-outline:hover {
+            border-color: #e74c3c;
+            color: #e74c3c;
+        }
+
+        /* Next Steps */
+        .next-steps {
+            background: #fff;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .next-steps h4 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .steps-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .steps-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .step-number {
+            background: #e74c3c;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 0.3rem;
+        }
+
+        .step-description {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Customer Support */
+        .support-section {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .support-section h4 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .support-contacts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .support-contact {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .support-contact i {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #f39c12;
+        }
+
+        .support-contact h5 {
+            margin-bottom: 0.5rem;
+        }
+
+        .support-contact p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .thankyou-container {
+                padding: 2rem 1rem;
+            }
+
+            .thankyou-title {
+                font-size: 2rem;
+            }
+
+            .thankyou-subtitle {
+                font-size: 1rem;
+            }
+
+            .progress-indicator {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+
+            .progress-line {
+                display: none;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+
+            .order-info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .support-contacts {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: flex;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .loading.hidden {
+            display: none;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #e74c3c;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Floating Elements */
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-element {
+            position: absolute;
+            color: rgba(231, 76, 60, 0.1);
+            font-size: 2rem;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-element:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .floating-element:nth-child(2) { top: 20%; right: 10%; animation-delay: 1s; }
+        .floating-element:nth-child(3) { bottom: 30%; left: 20%; animation-delay: 2s; }
+        .floating-element:nth-child(4) { bottom: 20%; right: 20%; animation-delay: 3s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">SoleStyle</div>
+                <ul class="nav-links">
+                    <li><a href="test.html">Home</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="#products">Products</a></li>
+                </ul>
+                <div class="support-info">
+                    <i class="fas fa-headset"></i>
+                    <span>24/7 Support</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Loading Animation -->
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="thankyou-container">
+                <!-- Floating Background Elements -->
+                <div class="floating-elements">
+                    <i class="floating-element fas fa-check-circle"></i>
+                    <i class="floating-element fas fa-heart"></i>
+                    <i class="floating-element fas fa-star"></i>
+                    <i class="floating-element fas fa-gift"></i>
+                </div>
+
+                <!-- Success Icon -->
+                <div class="success-icon">
+                    <i class="fas fa-check"></i>
+                </div>
+
+                <!-- Main Message -->
+                <h1 class="thankyou-title">Order Confirmed!</h1>
+                <p class="thankyou-subtitle">
+                    Thank you for your purchase! Your order has been successfully placed and is now being processed. 
+                    You will receive a confirmation email shortly with all the details.
+                </p>
+
+                <!-- Progress Indicator -->
+                <div class="progress-indicator">
+                    <div class="progress-step">
+                        <div class="progress-number">1</div>
+                        <span>Billing</span>
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step">
+                        <div class="progress-number">2</div>
+                        <span>Review</span>
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step">
+                        <div class="progress-number">3</div>
+                        <span>Complete</span>
+                    </div>
+                </div>
+
+                <!-- Order Details -->
+                <div class="order-details">
+                    <h3><i class="fas fa-receipt"></i> Order Summary</h3>
+                    <div class="order-info-grid">
+                        <div class="info-item">
+                            <div class="info-label">Order Number</div>
+                            <div class="info-value order-number" id="orderNumber">Loading...</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Order Date</div>
+                            <div class="info-value" id="orderDate">Loading...</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Estimated Delivery</div>
+                            <div class="info-value" id="deliveryDate">Loading...</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Total Amount</div>
+                            <div class="info-value" id="totalAmount">Loading...</div>
+                        </div>
+                    </div>
+
+                    <!-- Product Summary -->
+                    <div class="product-summary" id="productSummary">
+                        <!-- Products will be loaded here -->
+                    </div>
+
+                    <!-- Shipping Address -->
+                    <div class="info-item" style="margin-top: 1rem;">
+                        <div class="info-label">Shipping Address</div>
+                        <div class="info-value" id="shippingAddress">Loading...</div>
+                    </div>
+                </div>
+
+                <!-- Email Confirmation -->
+                <div class="email-confirmation">
+                    <i class="fas fa-envelope"></i>
+                    <p>
+                        A detailed confirmation email has been sent to 
+                        <span class="email-address" id="customerEmail">your email</span>
+                    </p>
+                </div>
+
+                <!-- Next Steps -->
+                <div class="next-steps">
+                    <h4><i class="fas fa-list-check"></i> What happens next?</h4>
+                    <ul class="steps-list">
+                        <li>
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <div class="step-title">Order Processing</div>
+                                <div class="step-description">Your order is being prepared and will be shipped within 1-2 business days.</div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <div class="step-title">Shipping Notification</div>
+                                <div class="step-description">You'll receive an email with tracking information once your order ships.</div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <div class="step-title">Delivery</div>
+                                <div class="step-description">Your order will arrive at your doorstep within 5-7 business days.</div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <div class="step-title">Enjoy Your Purchase</div>
+                                <div class="step-description">If you have any issues, our 30-day return policy has you covered!</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Customer Support -->
+                <div class="support-section">
+                    <h4>Need Help? We're Here for You!</h4>
+                    <p>Our customer support team is available 24/7 to assist you with any questions or concerns.</p>
+                    
+                    <div class="support-contacts">
+                        <div class="support-contact">
+                            <i class="fas fa-phone"></i>
+                            <h5>Call Us</h5>
+                            <p>1-800-SOLESTYLE<br>(1-800-765-3789)</p>
+                        </div>
+                        <div class="support-contact">
+                            <i class="fas fa-envelope"></i>
+                            <h5>Email Us</h5>
+                            <p>support@solestyle.com<br>Response within 2 hours</p>
+                        </div>
+                        <div class="support-contact">
+                            <i class="fas fa-comments"></i>
+                            <h5>Live Chat</h5>
+                            <p>Available 24/7<br>Instant assistance</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <a href="test.html" class="btn btn-primary">
+                        <i class="fas fa-shopping-bag"></i>
+                        Continue Shopping
+                    </a>
+                    <button class="btn btn-secondary" onclick="trackOrder()">
+                        <i class="fas fa-truck"></i>
+                        Track Order
+                    </button>
+                    <button class="btn btn-outline" onclick="window.print()">
+                        <i class="fas fa-print"></i>
+                        Print Receipt
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Generate order data
+        let orderData = {};
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Show loading for a brief moment
+            setTimeout(() => {
+                document.getElementById('loading').classList.add('hidden');
+                loadOrderData();
+            }, 1000);
+        });
+
+        // Load order data
+        function loadOrderData() {
+            // Generate order number
+            const orderNumber = 'SO-' + (new Date().getFullYear()) + '-' + Math.floor(Math.random() * 9000 + 1000);
+            
+            // Calculate dates
+            const today = new Date();
+            const deliveryDate = new Date(today.getTime() + 5 * 24 * 60 * 60 * 1000);
+            
+            // Get checkout data
+            const checkoutData = JSON.parse(localStorage.getItem('checkoutData') || '{}');
+            
+            // Load product data
+            loadProductData();
+            
+            // Update order information
+            document.getElementById('orderNumber').textContent = orderNumber;
+            document.getElementById('orderDate').textContent = today.toLocaleDateString('en-US', { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+            document.getElementById('deliveryDate').textContent = deliveryDate.toLocaleDateString('en-US', { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+            
+            // Update customer info
+            if (checkoutData.email) {
+                document.getElementById('customerEmail').textContent = checkoutData.email;
+            }
+            
+            if (checkoutData.address) {
+                const address = `${checkoutData.address}, ${checkoutData.city}, ${checkoutData.state} ${checkoutData.zipCode}, ${checkoutData.country}`;
+                document.getElementById('shippingAddress').textContent = address;
+            }
+            
+            // Store order data for future reference
+            orderData = {
+                orderNumber,
+                orderDate: today,
+                deliveryDate,
+                customer: checkoutData
+            };
+            
+            localStorage.setItem('orderData', JSON.stringify(orderData));
+        }
+
+        // Load product data
+        function loadProductData() {
+            let products = [];
+            let totalAmount = 0;
+
+            // Check if it's a Buy Now purchase
+            const buyNowProduct = JSON.parse(localStorage.getItem('buyNowProduct') || 'null');
+            if (buyNowProduct) {
+                products = [buyNowProduct];
+                totalAmount = buyNowProduct.price * buyNowProduct.quantity;
+            } else {
+                // Load cart items
+                const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+                products = cart;
+                totalAmount = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            }
+
+            // Add tax (8%)
+            const tax = totalAmount * 0.08;
+            const finalTotal = totalAmount + tax;
+
+            // Display products
+            displayProducts(products);
+            
+            // Update total amount
+            document.getElementById('totalAmount').textContent = `$${finalTotal.toFixed(2)}`;
+        }
+
+        // Display products in summary
+        function displayProducts(products) {
+            const productSummary = document.getElementById('productSummary');
+            let productHTML = '';
+
+            products.forEach(product => {
+                productHTML += `
+                    <div class="product-item">
+                        <img src="${product.image}" alt="${product.name}" class="product-image">
+                        <div class="product-info">
+                            <div class="product-name">${product.name}</div>
+                            <div class="product-specs">Size: ${product.size} • Color: ${product.color || 'Default'} • Qty: ${product.quantity}</div>
+                        </div>
+                        <div class="product-price">$${(product.price * product.quantity).toFixed(2)}</div>
+                    </div>
+                `;
+            });
+
+            productSummary.innerHTML = productHTML;
+        }
+
+        // Track order function
+        function trackOrder() {
+            // In a real application, this would redirect to a tracking page
+            alert(`Your order ${orderData.orderNumber} is being processed. You will receive tracking information via email once it ships.`);
+        }
+
+        // Clear purchase data after successful order
+        function clearPurchaseData() {
+            localStorage.removeItem('buyNowProduct');
+            localStorage.removeItem('cart');
+            localStorage.removeItem('checkoutData');
+        }
+
+        // Clear data when leaving the page (optional)
+        window.addEventListener('beforeunload', function() {
+            // clearPurchaseData();
+        });
+
+        // Social sharing functions (optional)
+        function shareOrder() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'I just ordered from SoleStyle!',
+                    text: 'Check out these amazing shoes I just purchased.',
+                    url: window.location.href
+                });
+            } else {
+                // Fallback for browsers that don't support Web Share API
+                alert('Sharing is not supported on this browser.');
+            }
+        }
+
+        // Newsletter signup (optional)
+        function signupNewsletter() {
+            const email = document.getElementById('customerEmail').textContent;
+            alert(`Thank you! ${email} has been subscribed to our newsletter for exclusive deals and updates.`);
+        }
+
+        // Add some confetti effect on page load (optional)
+        function addConfetti() {
+            // Simple confetti effect - you could use a library like canvas-confetti for better effects
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    createConfettiPiece();
+                }, i * 50);
+            }
+        }
+
+        function createConfettiPiece() {
+            const confetti = document.createElement('div');
+            confetti.style.position = 'fixed';
+            confetti.style.width = '10px';
+            confetti.style.height = '10px';
+            confetti.style.backgroundColor = ['#e74c3c', '#f39c12', '#27ae60', '#3498db'][Math.floor(Math.random() * 4)];
+            confetti.style.left = Math.random() * window.innerWidth + 'px';
+            confetti.style.top = '-10px';
+            confetti.style.borderRadius = '50%';
+            confetti.style.pointerEvents = 'none';
+            confetti.style.zIndex = '9999';
+            
+            document.body.appendChild(confetti);
+            
+            let position = -10;
+            const fall = setInterval(() => {
+                position += 5;
+                confetti.style.top = position + 'px';
+                
+                if (position > window.innerHeight) {
+                    clearInterval(fall);
+                    document.body.removeChild(confetti);
+                }
+            }, 50);
+        }
+
+        // Initialize confetti effect
+        setTimeout(addConfetti, 1500);
+    </script>
+</body>
+</html>
